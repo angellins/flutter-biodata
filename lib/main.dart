@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ui/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,40 +11,34 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Aplikasi Biodata',
-      home: const BiodataPage(),
       debugShowCheckedModeBanner: false,
+      home: const MyHomePage(),
     );
   }
 }
 
-class BiodataPage extends StatelessWidget {
-  const BiodataPage({super.key});
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Biodata Ku'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text("Home"),
+        centerTitle: true,
+      ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            CircleAvatar(
-              radius: 60,
-              backgroundImage: AssetImage('assets/gbgpp.jpg'),
-            ),
-            SizedBox(height: 16),
-            Text('Nama: Angelina Safara', style: TextStyle(fontSize: 18)),
-            Text('NIM: 312452100', style: TextStyle(fontSize: 18)),
-            Text('Prodi: Teknik Informatika', style: TextStyle(fontSize: 18)),
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: Text(
-                'Saya seorang mahasiswi Teknik Informatika PENS yang punya minat dan tertarik dalam pengembangan aplikasi mobile. Saya senang belajar hal-hal baru dan selalu berusaha untuk meningkatkan skill saya dalam bidang teknologi.',
-                textAlign: TextAlign.center,
+        child: ElevatedButton(
+          onPressed: () {
+            // 👉 pindah ke login
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const LoginPage(),
               ),
-            ),
-          ],
+            );
+          },
+          child: const Text("Masuk ke Login"),
         ),
       ),
     );
